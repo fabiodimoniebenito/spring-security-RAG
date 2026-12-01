@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: spring-security-rag
+  threads:
+    virtual:
+      # Hilos virtuales (Java 21+): cada petición HTTP usa un hilo barato.
+      # Ideal para una app que pasa la mayor parte del tiempo esperando a la BD y a la API del LLM.
+      enabled: true
+  # La conexión a la BD NO va aquí con valores reales:
+  # - En local la configura automáticamente spring-boot-docker-compose (compose.yaml).
+  # - En producción llega por variables de entorno (SPRING_DATASOURCE_URL, _USERNAME, _PASSWORD).
+  flyway:
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Exponer solo lo imprescindible. /actuator/env o /heapdump expuestos son un clásico de pentest.
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        # /actuator/health/liveness y /readiness, los que usan ECS, Kubernetes, etc.
+        enabled: true
+  info:
+    env:
+      enabled: false
