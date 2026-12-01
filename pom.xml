@@ -35,6 +35,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
+        <!-- Cliente HTTP (RestClient) para descargar fuentes como OWASP Cheat Sheets. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
+        </dependency>
         <!-- Health checks, métricas e info de la app: lo primero que pide cualquier plataforma cloud. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
