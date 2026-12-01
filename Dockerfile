@@ -2,7 +2,7 @@
 
 # ---------- Etapa 1: compilación ----------
 # Imagen con versión exacta (25.0.5.1 corrige CVE-2026-114938). Dependabot propondrá las actualizaciones.
-FROM eclipse-temurin:25.0.5.1_2-jdk-noble AS build
+FROM eclipse-temurin:26.0.2.1_1-jdk-noble AS build
 WORKDIR /workspace
 
 # Copiamos primero solo lo necesario para descargar dependencias: si no cambia el pom,
@@ -18,7 +18,7 @@ RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q package -DskipTests \
 
 # ---------- Etapa 2: ejecución ----------
 # Solo JRE (sin compilador ni Maven): imagen más pequeña y menos superficie de ataque.
-FROM eclipse-temurin:25.0.5.1_2-jre-noble
+FROM eclipse-temurin:26.0.2.1_1-jre-noble
 WORKDIR /app
 
 # Nunca ejecutar como root dentro del contenedor.
