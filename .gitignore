@@ -1,0 +1,25 @@
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Secretos y configuración local: NUNCA al repositorio
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application-local.yaml
+application-local.yml
