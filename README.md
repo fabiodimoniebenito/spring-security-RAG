@@ -5,7 +5,7 @@ Asistente de seguridad para aplicaciones **Spring Boot** basado en **RAG** (Retr
 - Responde dudas de seguridad ("¿cómo configuro CSRF y CORS en Spring Security?") citando las fuentes: **OWASP Cheat Sheets** y la documentación oficial de **Spring Security**.
 - Analiza tu `pom.xml` y la versión de tu JDK para detectar **dependencias con vulnerabilidades conocidas** (OSV / GitHub Advisories) y explica cómo mitigarlas.
 
-> 🚧 Proyecto en desarrollo activo. Ver el [roadmap](#roadmap).
+> Proyecto en desarrollo activo. Ver el [roadmap](#roadmap).
 
 ## Stack
 
