@@ -3,7 +3,7 @@
 services:
   postgres:
     # Versión fijada (no "latest"): builds reproducibles y actualizaciones controladas por Dependabot.
-    image: pgvector/pgvector:0.8.1-pg18
+    image: pgvector/pgvector:0.8.7-pg18
     labels:
       # Spring Boot reconoce la imagen "postgres" oficial, pero no la de pgvector:
       # esta etiqueta le indica que la trate como Postgres y configure el DataSource solo.
