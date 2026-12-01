@@ -1,0 +1,27 @@
+# Entorno local. Spring Boot lo arranca solo al ejecutar la app (spring-boot-docker-compose).
+# También puedes levantarlo a mano con: docker compose up -d
+services:
+  postgres:
+    # Versión fijada (no "latest"): builds reproducibles y actualizaciones controladas por Dependabot.
+    image: pgvector/pgvector:0.8.1-pg18
+    labels:
+      # Spring Boot reconoce la imagen "postgres" oficial, pero no la de pgvector:
+      # esta etiqueta le indica que la trate como Postgres y configure el DataSource solo.
+      org.springframework.boot.service-connection: postgres
+    environment:
+      POSTGRES_DB: securityrag
+      POSTGRES_USER: securityrag
+      # Contraseña solo para desarrollo local. En producción vendrá de un gestor de secretos.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdev}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U securityrag -d securityrag"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
