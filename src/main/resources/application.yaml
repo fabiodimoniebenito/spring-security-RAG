@@ -26,3 +26,18 @@ management:
   info:
     env:
       enabled: false
+
+app:
+  ingestion:
+    # Actívalo con: ./mvnw spring-boot:run -Dspring-boot.run.arguments=--app.ingestion.run-on-startup=true
+    run-on-startup: false
+    chunking:
+      # ~2000 caracteres ≈ 500 tokens: suficiente contexto por fragmento sin diluir el significado.
+      max-chars: 2000
+      overlap-chars: 300
+    owasp:
+      archive-url: https://codeload.github.com/OWASP/CheatSheetSeries/zip/{ref}
+      # Commit fijado: ingesta reproducible. Para actualizar OWASP, cambia este valor en un PR.
+      ref: 5abf24e164dfa7246747d58163ea24dd7a3eaaad
+      max-entry-bytes: 2097152 # 2 MiB por fichero
+      max-entries: 5000

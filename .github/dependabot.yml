@@ -12,6 +12,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Nos quedamos en Java 25 (LTS). Dependabot no sabe qué versiones son LTS y propondría
+      # saltar a la 26 o 27; solo queremos parches dentro de la 25 (ver docs/adr/0001-java-25.md).
+      - dependency-name: eclipse-temurin
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker-compose
     directory: /
     schedule:

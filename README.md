@@ -48,6 +48,14 @@ Alternativa sin compose (usa Testcontainers):
 ./mvnw spring-boot:test-run
 ```
 
+## Ingesta de documentos
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.arguments=--app.ingestion.run-on-startup=true
+```
+
+Descarga las OWASP Cheat Sheets (commit fijado en `application.yaml`), las trocea y las guarda en Postgres. Es idempotente: si la ejecutas otra vez, solo reprocesa los documentos que hayan cambiado.
+
 ## Tests
 
 ```bash
@@ -62,11 +70,18 @@ Las decisiones importantes se documentan como ADR (Architecture Decision Records
 ## Roadmap
 
 - [x] **Fase 0 — Base:** Spring Boot, Postgres + pgvector, Flyway, Testcontainers, Docker, CI.
-- [ ] **Fase 1 — RAG de punta a punta:** ingesta de OWASP Cheat Sheets, búsqueda vectorial (primero con SQL a mano, luego con Spring AI), respuestas con citas.
+- [ ] **Fase 1 — RAG de punta a punta:**
+  - [x] Ingesta de OWASP Cheat Sheets: descarga, troceado por estructura y almacenamiento idempotente.
+  - [ ] Embeddings y búsqueda vectorial (primero con SQL a mano, luego con Spring AI).
+  - [ ] Respuestas con citas.
 - [ ] **Fase 2 — Calidad:** set de evaluación, búsqueda híbrida, filtros por metadatos, reranking.
 - [ ] **Fase 3 — Análisis de dependencias:** subir `pom.xml`, consultar OSV, detectar JDK vulnerable, explicar mitigaciones.
 - [ ] **Fase 4 — Producto:** interfaz web, streaming, Spring Security, límites de uso.
 - [ ] **Fase 5 — Producción:** AWS con Terraform, observabilidad, coste por consulta.
+
+## Licencias de los datos
+
+Las [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/) se publican bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). El asistente cita y enlaza siempre la cheat sheet de la que procede cada respuesta.
 
 ## Seguridad
 
